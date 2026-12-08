@@ -71,3 +71,38 @@
 - [ ] Production deployment, monitoring, signing
 
 Alya is not feature-parity complete or publish-ready until every confirmed applicable item in the parity checklist and all release gates pass. Unknown Itsuki functionality must be investigated, not silently omitted.
+
+
+## Delivery log — 8 December 2026
+
+### Milestone: chat-first web workspace foundation (committed to main)
+
+Implemented in this milestone:
+- Replaced the earlier overview-dashboard landing screen with a responsive chat-first workspace inspired by the observed reference workflow, using original Alya branding and styling.
+- Added new-chat creation, conversation list, local conversation persistence, conversation search, and resume.
+- Added Alya / Normal mode selector; the server tutor endpoint now applies the selected persona.
+- Added six study response modes.
+- Added answer actions to pin/unpin and save to Notes.
+- Added a Notes drawer with create, view, delete, and local-browser persistence.
+- Added a Memory drawer with enable/disable UI, manual memory entries, deletion, and local-browser persistence.
+- Added dark/light appearance switching and local persistence.
+- Added responsive compact sidebar and mobile layout.
+- Preserved the no-silent-paid-provider behavior for the AI endpoint.
+
+Important current limitations (do not mark as production complete):
+- Chat, notes, memory, theme and preferences are browser-local only; there is no account sign-in or cloud sync yet.
+- Memory entries are not yet injected into tutor context; the current memory UI is a local data-management foundation only.
+- No real file upload, voice calling, video generation, quiz engine, flashcard study engine, payments, subscriptions, gift redemption, or family membership has been implemented yet.
+- The AI endpoint still needs authentication, abuse controls, quota enforcement, and a configured provider before public deployment.
+- The current CI run for this milestone must finish successfully before considering the web build validated; no Android build or device test has been performed.
+
+Next implementation order:
+1. Run and fix web CI/type checks; add component/API tests.
+2. Implement safe attachment upload and document/image understanding.
+3. Implement quiz and flashcard generation, attempts, scoring, and saved study sessions.
+4. Implement notes search/export and real pin management.
+5. Implement account auth, cloud persistence, privacy/data export/deletion, and secure usage ledger.
+6. Implement voice calling and transcript flow.
+7. Implement curated/generated video lesson workflows only after verifying a sustainable free provider and its limits.
+8. Implement plans, entitlements, gifts and billing only after authentication and quota ledger are secure.
+9. Bring native Android to equivalent feature coverage and validate release builds.
