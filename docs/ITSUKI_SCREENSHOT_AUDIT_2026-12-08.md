@@ -171,3 +171,85 @@ The supplied screenshots do not establish:
 - Continue the audit using additional screenshots or a browser walkthrough of each menu and workflow.
 - Recreate functional capabilities and comparable user journeys, not Itsuki's source code, protected artwork, name, or proprietary brand identity.
 - Alya's own product decisions (including which plans or model providers to offer) must be explicit. Feature parity does not require copying another service's pricing or promising unlimited free AI.
+
+
+## 8. Additional screenshots supplied — Memory, call transcript, Notes panel, and full plan header
+
+The user supplied four more screenshots on 2026-12-08. These add the following directly visible details.
+
+### 8.1 Memory dialog
+
+The Memory navigation item opens a modal titled "What Itsuki remembers". Visible copy says the information is what the user has told Itsuki about themself and is kept in this browser only.
+
+Visible controls and behavior:
+- Toggle: "Let Itsuki remember things about you" (shown enabled in the screenshot).
+- A memory display/empty-state area. The screenshot says "Nothing yet" and gives examples such as the user's name, next test, or preferred explanation style.
+- A field labelled "Add something for Itsuki to remember".
+- Example placeholder: "Like 'Always show every step'".
+- An Add button.
+- Close (X) control.
+
+Parity requirements for Alya:
+- A dedicated memory manager/dialog with enable/disable control.
+- Show stored memories and an honest empty state.
+- Allow a user to add a memory explicitly.
+- Clearly disclose where memory is stored and its scope. Itsuki's screenshot says browser-only; Alya must state its actual storage behavior accurately rather than copying that claim if Alya uses cloud sync.
+- Provide user controls to inspect and manage remembered information. Exact edit/delete behavior was not visible and remains unverified.
+
+### 8.2 Call transcript
+
+A conversation titled "Call with Itsuki" shows call activity represented as message cards in the chat transcript:
+- Call cards display a phone icon, "Call with Itsuki", and duration ("1 min" in the screenshot).
+- The transcript can contain ordinary user messages and tutor text responses between call cards.
+- The normal message composer remains available at the bottom of the conversation.
+- The screenshot shows the tutor greeting the user and asking what they are studying.
+
+Parity requirements for Alya:
+- Call sessions should be represented in conversation history, not hidden in a disconnected call log.
+- Store and display call duration.
+- Keep the conversation usable before/after a call, with normal text messages in the same thread.
+- The screenshot does not prove whether call content is live audio, speech-to-text, or text generated around a call; implementation details need further inspection.
+
+### 8.3 Notes side panel
+
+The Notes navigation item opens a right-hand side panel while the current conversation remains visible in a narrower center column.
+
+Visible details:
+- Panel title: "Notes".
+- "New note" button.
+- Empty state: "No notes yet".
+- Guidance: "Keep an answer of Itsuki's with the note button under it, or write a note of your own."
+- Footer disclosure: "Notes are kept in this browser only."
+- Close (X) control.
+- The chat composer remains available with the Notes panel open.
+
+Parity requirements for Alya:
+- Notes should be accessible as a side panel alongside an open conversation on desktop.
+- Support creating a note independently.
+- Support saving/keeping an assistant answer as a note using an action attached to that answer.
+- Preserve access to the conversation and composer while the panel is open.
+- Clearly disclose storage scope. If Alya syncs notes to an account, explain that instead of claiming browser-only storage.
+
+### 8.4 Plan names, prices, billing selector, and Team tab
+
+The additional Plans screenshot shows the heading "Choose your study plan" and a billing selector with Monthly, Yearly (labelled "Save up to 24%"), and Team.
+
+The three visible plan cards are:
+- **Free** — $0, no subscription; marked "Current plan" in the screenshot.
+- **Lite** — $9.99/month. The visible billing disclosure says $9.99 each month (monthly) or $89.99 each year (yearly), until cancelled.
+- **Pro** — $19.99/month. The visible billing disclosure says $19.99 each month (monthly) or $189 each year (yearly), until cancelled. Pro is labelled "Most room to study".
+
+The Team tab is visible, but its price, features, and member limits are not shown. Do not infer them.
+
+Parity requirements for Alya:
+- Present Free, individual paid tiers, and a Team/group option only if Alya chooses to offer them.
+- Support monthly/yearly billing selection and clearly show the actual charge interval and total.
+- Team is a distinct plan category in the reference; investigate its details before claiming parity.
+- Do not copy Itsuki's prices automatically. Alya's prices and free allowances are independent business decisions and must be transparent.
+
+## 9. Corrections and clarifications to earlier audit wording
+
+- The earlier audit said the plan names and prices were not visible. That was true of the first screenshots but is superseded by the later plan screenshot: Free, Lite, and Pro names and the prices listed in section 8.4 are now screenshot-verified.
+- The earlier audit described Account as a place where "settings" may exist. The supplied Account screenshot only establishes a theme gallery (Default, Christmas, Itsuki Lite, Ichika Lite, and further partially visible cards). The user explicitly reports that there is no Settings page. Do not invent a conventional settings screen in the reference audit. The actual scope of Account beyond the theme gallery remains unverified.
+- Memory and Notes are explicitly described by Itsuki as browser-only in the supplied screenshots. Alya may choose a different architecture, but must disclose its real storage and sync behavior.
+- Source count: ten screenshots supplied by the user on 2026-12-08 across the two audit rounds. The audit remains partial; hidden or unvisited workflows are not verified.
