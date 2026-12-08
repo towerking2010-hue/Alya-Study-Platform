@@ -125,3 +125,22 @@ Not implemented yet (do not imply otherwise):
 - Provider capability varies: image understanding requires the configured model to support image inputs. A provider may reject multimodal requests.
 
 Security and release gates remain: authentication, per-user rate limits and quotas, abuse protection, privacy controls, and successful production builds.
+
+
+### Milestone: interactive practice lab (8 December 2026)
+
+Implemented and committed:
+- Dedicated /practice workspace linked from the chat sidebar.
+- AI-backed structured quiz generation with validated JSON shape, 3–20 questions, four options per question, answer key, and explanations.
+- Interactive quiz taking: select answers, completion gating, submit, score, per-question feedback, explanations, and retry.
+- AI-backed flashcard deck generation with validated card shape (4–30 cards).
+- Flashcard study UI: flip, previous/next, mark known, mark for review, and deck progress counters.
+- Generated sets persist in the current browser's localStorage and can be reopened or deleted.
+- Generation endpoint uses the configured AI provider only; it does not silently choose a paid provider.
+
+Limitations:
+- Study sets are local to the browser and are not synced between devices or accounts.
+- This is not yet a true spaced-repetition scheduler; known and study again are deck review markers only.
+- AI generation requires a configured compatible provider and available quota; no free unlimited AI is promised.
+- API currently lacks account authentication, per-user rate limiting, and abuse protection. Do not publicly deploy until those are implemented.
+- Build/test workflow must pass before this milestone is considered validated.
