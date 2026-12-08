@@ -106,3 +106,22 @@ Next implementation order:
 7. Implement curated/generated video lesson workflows only after verifying a sustainable free provider and its limits.
 8. Implement plans, entitlements, gifts and billing only after authentication and quota ledger are secure.
 9. Bring native Android to equivalent feature coverage and validate release builds.
+
+
+### Milestone: study attachments and guided generation entry points (committed to main)
+
+Implemented:
+- Chat composer can attach up to five files, each limited to 5 MB.
+- Supported formats currently: PNG, JPEG, WEBP, GIF, TXT, Markdown, and CSV.
+- Images are passed to the configured AI endpoint as image inputs; text formats are extracted as text and included in the tutor prompt.
+- Tutor instructions now explicitly support image-based homework explanation, step-by-step working, and acknowledging unclear/illegible material.
+- Added one-click prompt starters for quiz and flashcard generation, using the current chat context/material.
+- Added visible attachment validation and request notices.
+
+Not implemented yet (do not imply otherwise):
+- PDF/DOCX/PPTX parsing, persistent file library, virus scanning, cloud storage, OCR fallback, and large-file processing.
+- A dedicated interactive quiz engine with answer selection, grading, retries, explanations, and saved attempts.
+- A dedicated flashcard deck model with spaced repetition, review scheduling, and progress tracking. The current buttons ask the AI to draft quiz questions or FRONT/BACK flashcards as chat responses; they are not yet interactive study modules.
+- Provider capability varies: image understanding requires the configured model to support image inputs. A provider may reject multimodal requests.
+
+Security and release gates remain: authentication, per-user rate limits and quotas, abuse protection, privacy controls, and successful production builds.
