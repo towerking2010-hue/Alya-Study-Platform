@@ -5,6 +5,14 @@
 - [ ] Inspect every public route and navigation item on the live Itsuki site
 - [ ] Inspect authenticated flows, upload handling, video generation, quizzes, notes, dashboard, settings, and plan limits
 - [ ] Convert every confirmed feature into an Alya acceptance test
+
+- [ ] Chat-first shell: new/search chats, history, tutor selector, plan entry, attachment/call composer actions, theme toggle, community, Memory, Account, logout
+- [ ] Six-tutor roster and combined group-teaching chat, with Alya as the primary original companion
+- [ ] Voice-call workflow, visible call-minute allowance, daily cap, and fair-use controls
+- [ ] Account theme gallery with default, seasonal, and companion themes
+- [ ] Plan comparison page with video/chat/quiz/flashcard quotas, model tiers, queue priority, and download entitlements
+- [ ] Quota ledger matching screenshot-confirmed charging rules, including no charge for replay/study, request reservation, failure handling, and New York midnight model reset where applicable
+- [ ] Gift-code redemption, terms, and support entry points
 - [ ] Keep unknown features marked for verification; never assume they do not exist
 
 ## Gate 1 — Foundation and build health
