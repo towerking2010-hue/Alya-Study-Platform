@@ -253,3 +253,35 @@ Parity requirements for Alya:
 - The earlier audit described Account as a place where "settings" may exist. The supplied Account screenshot only establishes a theme gallery (Default, Christmas, Itsuki Lite, Ichika Lite, and further partially visible cards). The user explicitly reports that there is no Settings page. Do not invent a conventional settings screen in the reference audit. The actual scope of Account beyond the theme gallery remains unverified.
 - Memory and Notes are explicitly described by Itsuki as browser-only in the supplied screenshots. Alya may choose a different architecture, but must disclose its real storage and sync behavior.
 - Source count: ten screenshots supplied by the user on 2026-12-08 across the two audit rounds. The audit remains partial; hidden or unvisited workflows are not verified.
+
+
+## 10. Additional controls observed in the connected live browser tab
+
+A read-only inspection of the already-open signed-in Itsuki homepage exposed additional UI text and controls that were not visible in the screenshots. These are directly observed in the rendered page structure, but their full click behavior has not yet been tested.
+
+Visible controls and disclosures:
+- Tutor selector labelled "Tutor: Itsuki".
+- "Sample mode" control with the disclosure: "Answers are pre-made until the API keys are added." This indicates a sample/demo mode with pre-made answers when API keys are not configured.
+- "Import chats" button.
+- "Pinned answers" control.
+- A sample suggested prompt: "Why is the derivative of x² equal to 2x?"
+- "Update card" action visible in the page state.
+- A video top-up offer: "Get 20 more videos · $9.99", with a link to plans / Pro.
+- Notes panel includes "Download notes" and a "Search notes" field.
+- A short "A quick word from Itsuki" notice/panel.
+- Attachment button accessible label explicitly lists photos, PDFs, Word or PowerPoint files.
+- Message field, call control, and send message control are separately exposed.
+- Notes panel empty state and browser-only storage disclosure remain as described above.
+
+Additional Alya parity requirements:
+- Provide an explicit sample/demo mode with clearly labelled sample content, never misrepresenting pre-made responses as live AI.
+- Support importing chat history where feasible, with clear format/compatibility guidance.
+- Allow pinning important AI answers and provide a pinned-answer collection.
+- Provide a suggested prompt experience for first-time users.
+- Support searching and downloading/exporting notes.
+- Support attachments for photos, PDF, Word, and PowerPoint documents, with safe file validation and clear limits.
+- If Alya sells optional usage packs, show exact quantity, price, expiry/consumption order, and confirmation before purchase. This screenshot exposes an offer for 20 additional videos at $9.99; this is reference evidence only, not a pricing recommendation for Alya.
+- Explain any sample/demo behavior prominently.
+
+Inspection limitation:
+- This was a read-only inspection of the already-open browser tab. The current Chat-mode browser surface can read visible page structure but cannot click controls, navigate to new routes, open dropdowns, or inspect modal workflows. Those interactions remain unverified until browser control is available in Work mode.
