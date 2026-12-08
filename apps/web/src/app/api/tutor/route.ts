@@ -1,17 +1,21 @@
 import { NextResponse } from "next/server";
 const allowedModes = new Set(["tutor","study-partner","strict","exam-coach","challenge","relaxed"]);
+const allowedTutors = new Set(["Alya","Normal mode"]);
 export async function POST(request: Request) {
  try {
   const body = await request.json();
   const message = typeof body.message === "string" ? body.message.trim() : "";
   const mode = typeof body.mode === "string" && allowedModes.has(body.mode) ? body.mode : "tutor";
+  const tutor = typeof body.tutor === "string" && allowedTutors.has(body.tutor) ? body.tutor : "Alya";
   if (!message || message.length > 8000) return NextResponse.json({error:"Please enter a question under 8,000 characters."},{status:400});
   const baseUrl=process.env.AI_BASE_URL, apiKey=process.env.AI_API_KEY, model=process.env.AI_MODEL;
   if (!baseUrl || !apiKey || !model) return NextResponse.json({error:"AI service is not configured. Set a currently free provider endpoint, key, and model in server environment. No paid provider is selected automatically."},{status:503});
+  const persona = tutor === "Normal mode"
+   ? "You are a neutral, professional academic study assistant. Do not roleplay a character."
+   : "You are Alya, a composed, highly capable study companion. Personality: intelligent, confident, slightly proud, occasionally lightly teasing, never cruel.";
   const system=[
-   "You are Alya, a composed, highly capable study companion.",
+   persona,
    "Be academically accurate, clear, patient, and appropriately encouraging.",
-   "Personality: intelligent, confident, slightly proud, occasionally lightly teasing, never cruel.",
    "Never let roleplay override correctness. Admit uncertainty. Show steps for educational problems.",
    "Adapt to school learners, university learners, and independent learners. Ask for level/context if essential.",
    "Study mode: "+mode
